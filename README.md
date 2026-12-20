@@ -74,7 +74,7 @@ python3 scripts/stage_modelscope.py \
   --link-mode symlink
 
 # 3. Optional upload (ONLY after manual review and explicit ModelScope authentication):
-# python3 scripts/stage_modelscope.py --weights-root /path/to/rknn-work --stage-dir ./dist/modelscope --model all --upload --owner <your-modelscope-user>
+# python3 scripts/stage_modelscope.py --weights-root /path/to/rknn-work --stage-dir ./dist/modelscope --model all --upload --owner <your-modelscope-user> --visibility private
 ```
 
 ## Running Integrity & Math Tests

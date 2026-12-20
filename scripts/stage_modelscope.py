@@ -19,6 +19,8 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODELS_ROOT = REPO_ROOT / "models"
+VISIBILITY_MAP = {"private": 1, "public": 5}
+UPLOAD_IGNORE_PATTERNS = ["__pycache__/**", "*.pyc", ".DS_Store"]
 
 
 @dataclass(frozen=True)
@@ -310,12 +312,16 @@ def _place_file(src: Path, dst: Path, link_mode: str) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     if dst.exists() or dst.is_symlink():
         dst.unlink()
+    resolved = src.resolve()
     if link_mode == "symlink":
-        dst.symlink_to(src.resolve())
+        dst.symlink_to(resolved)
     elif link_mode == "hardlink":
-        os.link(src.resolve(), dst)
+        if os.stat(resolved).st_dev == os.stat(dst.parent).st_dev:
+            os.link(resolved, dst)
+        else:
+            shutil.copy2(resolved, dst)
     elif link_mode == "copy":
-        shutil.copy2(src, dst)
+        shutil.copy2(resolved, dst)
     else:
         raise ValueError(f"unsupported link_mode: {link_mode!r}")
 
@@ -398,6 +404,7 @@ def upload_staged_model(staged_dir: Path, *, owner: str, slug: str, visibility: 
         repo_id=repo_id,
         folder_path=str(staged_dir),
         commit_message=f"Release {slug} RK3588 package",
+        ignore_patterns=list(UPLOAD_IGNORE_PATTERNS),
     )
     return repo_id
 
@@ -428,6 +435,12 @@ def main() -> None:
         help="Explicitly upload staged folders to ModelScope Hub (off by default!).",
     )
     ap.add_argument("--owner", default=None, help="ModelScope username/org (required only with --upload).")
+    ap.add_argument(
+        "--visibility",
+        default="private",
+        choices=sorted(VISIBILITY_MAP),
+        help="ModelScope repo visibility when creating new repos with --upload (default: private).",
+    )
     args = ap.parse_args()
 
     specs = select_specs(args.model)
@@ -445,12 +458,14 @@ def main() -> None:
     args.stage_dir.mkdir(parents=True, exist_ok=True)
     manifests = []
     uploaded_repos = []
+    effective_link_mode = "hardlink" if args.upload and args.link_mode == "symlink" else args.link_mode
+    vis_code = VISIBILITY_MAP[args.visibility]
     for spec in specs:
         m = stage_one_model(
             spec,
             weights_root=args.weights_root,
             stage_dir=args.stage_dir,
-            link_mode="copy" if args.upload and args.link_mode == "symlink" else args.link_mode,
+            link_mode=effective_link_mode,
             verify_sha256=not args.skip_sha256,
         )
         manifests.append(
@@ -461,7 +476,14 @@ def main() -> None:
             }
         )
         if args.upload:
-            uploaded_repos.append(upload_staged_model(Path(m["staged_dir"]), owner=args.owner, slug=spec.slug))
+            uploaded_repos.append(
+                upload_staged_model(
+                    Path(m["staged_dir"]),
+                    owner=args.owner,
+                    slug=spec.slug,
+                    visibility=vis_code,
+                )
+            )
 
     print(
         json.dumps(

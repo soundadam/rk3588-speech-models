@@ -133,6 +133,7 @@ def test_licenses_notices_and_byte_exact_sidecars() -> None:
 def test_stage_modelscope_repo_check_and_staging(tmp_path: Path) -> None:
     stager = _load_module("stage_modelscope", "scripts/stage_modelscope.py")
     assert len(stager.MODEL_SPECS) == 5
+    assert stager.VISIBILITY_MAP == {"private": 1, "public": 5}
     for spec in stager.MODEL_SPECS.values():
         info = stager.check_repo_model(spec)
         assert info["binary_assets"] >= 2
