@@ -1,0 +1,51 @@
+{
+  "format": "wmic-model-sidecar.v1",
+  "model_id": "nemotron-diar-264",
+  "files": {
+    "rknn": "nemotron_diar_264_fp16.rknn"
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "shape": [
+        1,
+        264,
+        512
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "valid_mask",
+      "shape": [
+        1,
+        264
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "preds_10ms",
+      "shape": [
+        1,
+        2112,
+        8
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "frames": 264,
+  "sample_rate": 16000,
+  "params": {
+    "family": "nemotron_sortformer",
+    "frontend": "frontend.npz",
+    "spkcache_len": 528,
+    "chunk_len": 264,
+    "fifo_len": 0,
+    "num_spks": 8,
+    "threshold": 0.5,
+    "min_turn_ms": 250,
+    "source_sha256": "354a4a4f02d0929a6e989797d71f26293613e7d5aaec7de1e1b736791974f38f",
+    "residual_alpha": 0.0625
+  }
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "input": "请转写这段中文会议语音：零零六。",
+    "target": "language Chinese<asr_text>零零六。"
+  },
+  {
+    "input": "请转写这段中文会议语音：零幺三。",
+    "target": "language Chinese<asr_text>零幺三。"
+  },
+  {
+    "input": "请转写这段中文会议语音：零幺八。",
+    "target": "language Chinese<asr_text>零幺八。"
+  },
+  {
+    "input": "请转写这段中文会议语音：今天把各位都叫过来啊，主",
+    "target": "language Chinese<asr_text>今天把各位都叫过来啊，主要咱讨论一下咱这个呃，咱这个小区。"
+  },
+  {
+    "input": "请转写这段中文会议语音：如何把咱这小区，呃，环境",
+    "target": "language Chinese<asr_text>如何把咱这小区，呃，环境啦，包括居住这个安全啦？"
+  },
+  {
+    "input": "请转写这段中文会议语音：啊，业主们提的一些意见啦",
+    "target": "language Chinese<asr_text>啊，业主们提的一些意见啦，相对都给你们提了不少意见。"
+  },
+  {
+    "input": "请转写这段中文会议语音：各个这个负责人啊，也跟这",
+    "target": "language Chinese<asr_text>各个这个负责人啊，也跟这个业主啊打交道的也不少。"
+  },
+  {
+    "input": "请转写这段中文会议语音：啊，长时间这个打交道也累",
+    "target": "language Chinese<asr_text>啊，长时间这个打交道也累积了一些很宝贵的经验。"
+  },
+  {
+    "input": "请转写这段中文会议语音：呃，看看物业这个提的这个",
+    "target": "language Chinese<asr_text>呃，看看物业这个提的这个需求。"
+  },
+  {
+    "input": "请转写这段中文会议语音：看看有没有这块儿的这个要",
+    "target": "language Chinese<asr_text>看看有没有这块儿的这个要说的。"
+  },
+  {
+    "input": "请转写这段中文会议语音：那咱就那个啥吧，咱是为了",
+    "target": "language Chinese<asr_text>那咱就那个啥吧，咱是为了把咱们这个物业公司做得更好，是吧？"
+  },
+  {
+    "input": "请转写这段中文会议语音：这就是我觉得就是说怎么去",
+    "target": "language Chinese<asr_text>这就是我觉得就是说怎么去把我们工业这一块儿做的更好。我这边搜集的几个问题就是啥来着？"
+  },
+  {
+    "input": "请转写这段中文会议语音：第一个就是说，很多业主就",
+    "target": "language Chinese<asr_text>第一个就是说，很多业主就反映啥嘞？说，就是对外来这个车辆进入咱们小区，监管力度不够。"
+  },
+  {
+    "input": "请转写这段中文会议语音：啊，第一个就是称量问题。",
+    "target": "language Chinese<asr_text>啊，第一个就是称量问题。"
+  },
+  {
+    "input": "请转写这段中文会议语音：很多业主都不满意，说我的",
+    "target": "language Chinese<asr_text>很多业主都不满意，说我的车位为什么别的车在这停着来？然后因为这个事还产生很多的一个纠纷。"
+  },
+  {
+    "input": "请转写这段中文会议语音：啊，说我们这一块的话，在",
+    "target": "language Chinese<asr_text>啊，说我们这一块的话，在在管理上面，在监督上面，或者说，就是存在咱们工作的一个疏忽。"
+  },
+  {
+    "input": "请转写这段中文会议语音：对吧？要根据那个想法来定",
+    "target": "language Chinese<asr_text>对吧？要根据那个想法来定那个方案，对吧？"
+  },
+  {
+    "input": "请转写这段中文会议语音：我跟我老头儿啊。",
+    "target": "language Chinese<asr_text>我跟我老头儿啊。"
+  },
+  {
+    "input": "请转写这段中文会议语音：因为一方面呢，是这个车辆",
+    "target": "language Chinese<asr_text>因为一方面呢，是这个车辆的登记管理问题，不是说很到位。"
+  },
+  {
+    "input": "请转写这段中文会议语音：完了，制作一个那个每辆车",
+    "target": "language Chinese<asr_text>完了，制作一个那个每辆车登有一个登记牌儿。"
+  },
+  {
+    "input": "请转写这段中文会议语音：出入的时候，就是出去的时",
+    "target": "language Chinese<asr_text>出入的时候，就是出去的时候要交回来，进去的时候要要领它。"
+  },
+  {
+    "input": "请转写这段中文会议语音：首先，它有一个这个标志，",
+    "target": "language Chinese<asr_text>首先，它有一个这个标志，外部小区它是没有这个这个标志的。"
+  },
+  {
+    "input": "请转写这段中文会议语音：这样的话，外部小区基本上",
+    "target": "language Chinese<asr_text>这样的话，外部小区基本上就能嗯杜绝外部的车辆进来。"
+  },
+  {
+    "input": "请转写这段中文会议语音：再一个就是说，呃，各家各",
+    "target": "language Chinese<asr_text>再一个就是说，呃，各家各户的车有一个登记，有一个咱们这儿做到有，就是说心中有数啊。"
+  },
+  {
+    "input": "请转写这段中文会议语音：呃，就是说有什么问题也能",
+    "target": "language Chinese<asr_text>呃，就是说有什么问题也能也能针对性的，不至于说找不到人，或者是。"
+  },
+  {
+    "input": "请转写这段中文会议语音：这个，呃，拒绝人，呃，就",
+    "target": "language Chinese<asr_text>这个，呃，拒绝人，呃，就是拖拉吧，说说等会儿下来。"
+  },
+  {
+    "input": "请转写这段中文会议语音：不过，现在这个业主也挺难",
+    "target": "language Chinese<asr_text>不过，现在这个业主也挺难逃的。"
+  },
+  {
+    "input": "请转写这段中文会议语音：他，你都进来了，你就没地",
+    "target": "language Chinese<asr_text>他，你都进来了，你就没地儿停放了，这就会堵住别人的车了。"
+  },
+  {
+    "input": "请转写这段中文会议语音：咱物业有的也是那个业主也",
+    "target": "language Chinese<asr_text>咱物业有的也是那个业主也是难逃的不行，咱物业有时候这个问题，这工作也不是特别好做。"
+  },
+  {
+    "input": "请转写这段中文会议语音：你要是刨开这一部分，咱们",
+    "target": "language Chinese<asr_text>你要是刨开这一部分，咱们的小区的车位还是比较充足的。"
+  },
+  {
+    "input": "请转写这段中文会议语音：他你要有时候，他一个车位",
+    "target": "language Chinese<asr_text>他你要有时候，他一个车位，他可以再租或者买一个车位，都可以啊。"
+  },
+  {
+    "input": "请转写这段中文会议语音：不能开进来，开进来了没有",
+    "target": "language Chinese<asr_text>不能开进来，开进来了没有地儿放，还会堵别人的车的，这这就是一个很大的一个问题。"
+  },
+  {
+    "input": "请转写这段中文会议语音：然后的话，您可以对外去把",
+    "target": "language Chinese<asr_text>然后的话，您可以对外去把这个车位租出去，对吧？"
+  },
+  {
+    "input": "请转写这段中文会议语音：你可能哎，租出去两三辆车",
+    "target": "language Chinese<asr_text>你可能哎，租出去两三辆车都可以随随便便进咱们小区，是吧？这个地方的话都可以随便停。"
+  },
+  {
+    "input": "请转写这段中文会议语音：这样对于我们管理的话，那",
+    "target": "language Chinese<asr_text>这样对于我们管理的话，那绝对是一种错误的选择。"
+  },
+  {
+    "input": "请转写这段中文会议语音：咱们国家没那么多，现在就",
+    "target": "language Chinese<asr_text>咱们国家没那么多，现在就是说，现在不是说。"
+  },
+  {
+    "input": "请转写这段中文会议语音：都为了上班方便，车多。",
+    "target": "language Chinese<asr_text>都为了上班方便，车多。"
+  },
+  {
+    "input": "请转写这段中文会议语音：这这块的话，咱不是车位，",
+    "target": "language Chinese<asr_text>这这块的话，咱不是车位，就是咱这不是要南区嘛？有没有更好更好的建议？"
+  },
+  {
+    "input": "请转写这段中文会议语音：啊，我这块儿啊，就是有一",
+    "target": "language Chinese<asr_text>啊，我这块儿啊，就是有一个，就是，啊。"
+  },
+  {
+    "input": "请转写这段中文会议语音：谁先来谁先停，早来早停，",
+    "target": "language Chinese<asr_text>谁先来谁先停，早来早停，这个是一个呃原则。"
+  },
+  {
+    "input": "请转写这段中文会议语音：呃，这个外小区车呀，是临",
+    "target": "language Chinese<asr_text>呃，这个外小区车呀，是临时车，不允许过夜。"
+  },
+  {
+    "input": "请转写这段中文会议语音：这个可以，咱因为咱咱的大",
+    "target": "language Chinese<asr_text>这个可以，咱因为咱咱的大部分设备都是晚上用，对吧？"
+  },
+  {
+    "input": "请转写这段中文会议语音：白天一般都是开着车，上面",
+    "target": "language Chinese<asr_text>白天一般都是开着车，上面都走了。"
+  },
+  {
+    "input": "请转写这段中文会议语音：呃，外来车就是不允许过夜",
+    "target": "language Chinese<asr_text>呃，外来车就是不允许过夜，这是一点儿。"
+  },
+  {
+    "input": "请转写这段中文会议语音：嗯，你过夜的话，我这边要",
+    "target": "language Chinese<asr_text>嗯，你过夜的话，我这边要呃，咱后边给这个业主们商量一下，是否要收取一部分的这个。"
+  },
+  {
+    "input": "请转写这段中文会议语音：物业费。",
+    "target": "language Chinese<asr_text>物业费。"
+  },
+  {
+    "input": "请转写这段中文会议语音：嗯，嗯，然后呢，咱就是，",
+    "target": "language Chinese<asr_text>嗯，嗯，然后呢，咱就是，呃。"
+  },
+  {
+    "input": "请转写这段中文会议语音：每户要给他进行通知。",
+    "target": "language Chinese<asr_text>每户要给他进行通知。"
+  },
+  {
+    "input": "请转写这段中文会议语音：呃，你你家两辆车。",
+    "target": "language Chinese<asr_text>呃，你你家两辆车。"
+  },
+  {
+    "input": "请转写这段中文会议语音：或者你开的别人家车过来，",
+    "target": "language Chinese<asr_text>或者你开的别人家车过来，来我这停业的话，我这也要进行收费。"
+  },
+  {
+    "input": "请转写这段中文会议语音：我每要做到每户你几辆车，",
+    "target": "language Chinese<asr_text>我每要做到每户你几辆车，我这心里有数，因为咱马上要建立这个。"
+  },
+  {
+    "input": "请转写这段中文会议语音：我不允许你过夜，我只允许",
+    "target": "language Chinese<asr_text>我不允许你过夜，我只允许你呃，停多长时间？到晚上几点？几点你就。"
+  },
+  {
+    "input": "请转写这段中文会议语音：然后看来年再种成什么样子",
+    "target": "language Chinese<asr_text>然后看来年再种成什么样子是吧？把小区的绿化搞好。"
+  },
+  {
+    "input": "请转写这段中文会议语音：新闻我也看了，他这个怎么",
+    "target": "language Chinese<asr_text>新闻我也看了，他这个怎么说呢？"
+  },
+  {
+    "input": "请转写这段中文会议语音：还差不多。",
+    "target": "language Chinese<asr_text>还差不多。"
+  },
+  {
+    "input": "请转写这段中文会议语音：嗯，存活率我看了看，能到",
+    "target": "language Chinese<asr_text>嗯，存活率我看了看，能到百分之八十。"
+  },
+  {
+    "input": "请转写这段中文会议语音：也差不多了都，啊，死的也",
+    "target": "language Chinese<asr_text>也差不多了都，啊，死的也不少。"
+  },
+  {
+    "input": "请转写这段中文会议语音：嗯，要管理到位，啊，没什",
+    "target": "language Chinese<asr_text>嗯，要管理到位，啊，没什么问题。"
+  },
+  {
+    "input": "请转写这段中文会议语音：嗯，但是咱们这个绿化，说",
+    "target": "language Chinese<asr_text>嗯，但是咱们这个绿化，说实在的，真的还是不到位。"
+  },
+  {
+    "input": "请转写这段中文会议语音：呃，专业一个知识，他看的",
+    "target": "language Chinese<asr_text>呃，专业一个知识，他看的也是比较勤，也是督促的比较勤。"
+  },
+  {
+    "input": "请转写这段中文会议语音：你不能在那个路上是吧？在",
+    "target": "language Chinese<asr_text>你不能在那个路上是吧？在路上了，那业主到时候又投诉了。"
+  },
+  {
+    "input": "请转写这段中文会议语音：我现在说着说，有的那个业",
+    "target": "language Chinese<asr_text>我现在说着说，有的那个业主的那个素质也不咋地。"
+  },
+  {
+    "input": "请转写这段中文会议语音：宠物主要还是就是跟咱们业",
+    "target": "language Chinese<asr_text>宠物主要还是就是跟咱们业主说，像。"
+  },
+  {
+    "input": "请转写这段中文会议语音：他这个实力，我觉着。",
+    "target": "language Chinese<asr_text>他这个实力，我觉着。"
+  }
+]

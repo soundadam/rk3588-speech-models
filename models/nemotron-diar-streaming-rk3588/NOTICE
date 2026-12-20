@@ -1,0 +1,32 @@
+Nemotron-3-Diarization (Streaming Sortformer 8-Speaker) — RK3588 RKNN Deployment Package
+Copyright 2026 soundadam
+
+NVIDIA Open Model License Attribution:
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+(see `./NVIDIA-OPEN-MODEL-LICENSE.txt` for the full license text).
+
+Upstream Model & Derivative Notice:
+- Base architecture and pretrained weights: `nvidia/Nemotron-3-Diarization` (31-layer
+  Streaming Sortformer 8-speaker diarization model with Arrival-Order Speaker Cache, AOSC)
+  by NVIDIA Corporation.
+- Export & inference scripts (`export_rknn.py`, `infer_rknn.py`, `sidecars/*.model.json`):
+  Licensed under the Apache License, Version 2.0 (`./LICENSE-CODE`).
+- Fine-tuned Mandarin checkpoint notice: The pre-compiled `.rknn` binaries and
+  `frontend.npz` in this package are exported from a Mandarin multi-talker streaming
+  fine-tuned checkpoint adapted on academic Mandarin meeting corpora (including AliMeeting
+  and AISHELL-4, which carry non-commercial academic research terms). Consequently, these
+  pre-compiled Mandarin fine-tuned weights are provided for **non-commercial academic and
+  research use**. For commercial deployments, run `export_rknn.py` directly on NVIDIA's
+  stock `Nemotron-3-Diarization.nemo` checkpoint (governed solely by the NVIDIA Open Model
+  License).
+
+Graph & Runtime Modification Summary (`export_rknn.py` / `infer_rknn.py`):
+1. Exported Mel STFT window/filterbank (`128` bins), `8x` frame-stacking `pre_encode`
+   projection (`1024 -> 512`), and AOSC `learnable_sil_emb` into `frontend.npz` for pure
+   NumPy on-board execution (`< 2 ms`, zero PyTorch or NeMo dependency).
+2. Specialized the 31-layer RoPE Sortformer encoder + `subpixel_upsample` head into static
+   `[1, L, 512]` + `valid_mask [1, L]` buckets (`L=264` for 21.12 s, `L=792` for 63.36 s)
+   with `-10000.0` masked key bias and pre-Conv1d zero masking.
+3. Applied exact Pre-LN residual stream scaling (`alpha = 1/16`, LayerNorm `eps = 1e-4`) on
+   `embed_norm`, `attn.out_proj`, and `ffn.net.3` to prevent layer-30 FP16 variance overflow
+   (`3.66e5 -> < 1,500`).

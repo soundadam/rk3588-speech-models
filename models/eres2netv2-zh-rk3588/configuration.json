@@ -1,0 +1,30 @@
+{
+  "framework": "other",
+  "task": "speaker-verification",
+  "model": {
+    "type": "eres2netv2-zh-rk3588",
+    "upstream": "iic/speech_eres2netv2_sv_zh-cn_16k-common",
+    "architecture": "ERes2NetV2",
+    "target_platform": "rk3588",
+    "rknn_toolkit2": "2.3.2",
+    "precision": "float16",
+    "sample_rate": 16000,
+    "embedding_dim": 192,
+    "buckets": [
+      {
+        "frames": 300,
+        "duration_s": 3.0,
+        "file": "eres2netv2_3s_fp16.rknn",
+        "input_shape": [1, 300, 80],
+        "output_shape": [1, 192]
+      },
+      {
+        "frames": 500,
+        "duration_s": 5.0,
+        "file": "eres2netv2_5s_fp16.rknn",
+        "input_shape": [1, 500, 80],
+        "output_shape": [1, 192]
+      }
+    ]
+  }
+}

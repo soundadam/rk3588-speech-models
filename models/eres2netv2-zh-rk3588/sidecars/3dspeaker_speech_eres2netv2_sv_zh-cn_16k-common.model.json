@@ -1,0 +1,33 @@
+{
+  "format": "wmic-model-sidecar.v1",
+  "model_id": "eres2netv2-3s",
+  "files": {
+    "rknn": "eres2netv2_3s_fp16.rknn"
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "shape": [
+        1,
+        300,
+        80
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "embedding",
+      "shape": [
+        1,
+        192
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "frames": 300,
+  "sample_rate": 16000,
+  "params": {
+    "family": "eres2netv2"
+  }
+}

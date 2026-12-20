@@ -1,0 +1,47 @@
+{
+  "format": "wmic-model-sidecar.v1",
+  "model_id": "firered-asr2-ctc-10s",
+  "version": "2026-02-25",
+  "files": {
+    "rknn": "firered_v3_10s_allfuse.rknn"
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "shape": [
+        1,
+        1000,
+        80
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "token_ids",
+      "shape": [
+        1,
+        250
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "frames": 1000,
+  "sample_rate": 16000,
+  "params": {
+    "family": "fire_red_ctc",
+    "tokens": "tokens.txt",
+    "cmvn": "cmvn.json"
+  },
+  "source": {
+    "script": "export/rknn/firered_ctc.py",
+    "float_dtype": "float16",
+    "compress_weight": true,
+    "swish_tail_gate": {
+      "slope": 0.5,
+      "bias": 3.9
+    },
+    "toolkit": "rknn-toolkit2==2.5.0",
+    "variant": "v3_allfuse"
+  }
+}

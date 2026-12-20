@@ -1,0 +1,32 @@
+{
+  "framework": "other",
+  "task": "auto-speech-recognition",
+  "model": {
+    "type": "sensevoice-2024-rk3588",
+    "upstream": "iic/SenseVoiceSmall",
+    "version": "2024-07-17",
+    "architecture": "SAN-M-CTC",
+    "target_platform": "rk3588",
+    "rknn_toolkit2": "2.3.2",
+    "precision": "float16",
+    "sample_rate": 16000,
+    "vocab_file": "tokens.txt",
+    "cmvn_file": "sv24_cmvn.json",
+    "buckets": [
+      {
+        "lfr_frames": 83,
+        "duration_s": 5.0,
+        "file": "sv24_5s_fp16safe_argmax.rknn",
+        "input_shape": [1, 83, 560],
+        "output_shape": [1, 87]
+      },
+      {
+        "lfr_frames": 166,
+        "duration_s": 10.0,
+        "file": "sv24_10s_fp16safe_argmax.rknn",
+        "input_shape": [1, 166, 560],
+        "output_shape": [1, 170]
+      }
+    ]
+  }
+}

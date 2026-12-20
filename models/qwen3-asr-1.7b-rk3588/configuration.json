@@ -1,0 +1,29 @@
+{
+  "framework": "other",
+  "task": "auto-speech-recognition",
+  "model": {
+    "type": "qwen3-asr-1.7b-rk3588",
+    "upstream": "Qwen/Qwen3-ASR-1.7B",
+    "target_platform": "rk3588",
+    "rknn_toolkit2": "2.3.2",
+    "rkllm_toolkit": "1.3.1",
+    "sample_rate": 16000,
+    "audio_encoder": {
+      "file": "qwen3_audio_8s_fp16.rknn",
+      "precision": "float16",
+      "n_chunks": 8,
+      "chunk_mel_frames": 100,
+      "window_duration_s": 8.0,
+      "mel_chunks_shape": [8, 1, 128, 100],
+      "attn_mask_shape": [1, 1, 104, 104],
+      "output_shape": [1, 104, 2048]
+    },
+    "llm_decoder": {
+      "file": "qwen3_asr_1.7b_w8a8_g128_ctx1024_c3.rkllm",
+      "quantization": "w8a8_g128",
+      "algorithm": "normal",
+      "max_context_len": 1024,
+      "npu_cores": 3
+    }
+  }
+}

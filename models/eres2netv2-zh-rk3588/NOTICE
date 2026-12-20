@@ -1,0 +1,16 @@
+3D-Speaker ERes2NetV2 — RK3588 RKNN Deployment Package
+Copyright 2026 soundadam
+
+Licensed under the Apache License, Version 2.0 (the "License").
+
+Upstream Attribution:
+- Base speaker verification architecture and weights: ERes2NetV2 by Alibaba Speech Lab
+  `3D-Speaker` (`iic/speech_eres2netv2_sv_zh-cn_16k-common`,
+  https://github.com/modelscope/3D-Speaker), licensed under Apache-2.0.
+- Source ONNX checkpoint (`3dspeaker_speech_eres2netv2_sv_zh-cn_16k-common.onnx`):
+  `k2-fsa/sherpa-onnx` (https://github.com/k2-fsa/sherpa-onnx), licensed under Apache-2.0.
+
+Apache-2.0 Section 4(b) Modification Notice:
+`export_rknn.py` specializes the dynamic time axis `[1, T, 80]` of the upstream ONNX model
+into static `3.0 s` (`[1, 300, 80]`) and `5.0 s` (`[1, 500, 80]`) shapes and compiles them
+to Rockchip RK3588 FP16 `.rknn` binaries (`optimization_level=3`, `compress_weight=True`).

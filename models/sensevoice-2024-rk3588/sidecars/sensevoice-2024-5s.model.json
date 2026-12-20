@@ -1,0 +1,40 @@
+{
+  "format": "wmic-model-sidecar.v1",
+  "model_id": "sensevoice-2024-5s",
+  "version": "2024-07-17",
+  "files": {
+    "rknn": "sv24_5s_fp16safe_argmax.rknn"
+  },
+  "inputs": [
+    {
+      "name": "x",
+      "shape": [
+        1,
+        83,
+        560
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "token_ids",
+      "shape": [
+        1,
+        87
+      ],
+      "dtype": "int64"
+    }
+  ],
+  "frames": 83,
+  "sample_rate": 16000,
+  "params": {
+    "family": "sense_voice_ctc",
+    "tokens": "tokens.txt",
+    "cmvn": "sv24_cmvn.json",
+    "lfr_m": 7,
+    "lfr_n": 6,
+    "language": 3,
+    "text_norm": 15
+  }
+}

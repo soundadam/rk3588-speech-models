@@ -1,0 +1,28 @@
+SenseVoice-2024 (SenseVoice-Small) — RK3588 RKNN Deployment Package
+Copyright 2026 soundadam
+
+Dual-Licensing Notice:
+1. Model Weights & Vocabulary (`sv24_5s_fp16safe_argmax.rknn`,
+   `sv24_10s_fp16safe_argmax.rknn`, `tokens.txt`, `sv24_cmvn.json`):
+   Derived from `FunAudioLLM/SenseVoice` (`iic/SenseVoiceSmall` 2024-07-17) by Alibaba
+   Tongyi Speech Lab / FunASR and governed by the **FunASR Model Open Source License
+   Agreement (Version 1.1)** — see `./MODEL_LICENSE` for the verbatim upstream license text.
+2. Export & Inference Code (`export_rknn.py`, `infer_rknn.py`, `sidecars/*.model.json`):
+   Licensed under the **Apache License, Version 2.0** — see `./LICENSE-CODE`.
+
+Upstream Attribution:
+- Base multilingual speech understanding model: `FunAudioLLM/SenseVoice`
+  (https://github.com/FunAudioLLM/SenseVoice, https://github.com/modelscope/FunASR).
+- Source ONNX checkpoint (`sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17`):
+  `k2-fsa/sherpa-onnx` (https://github.com/k2-fsa/sherpa-onnx).
+
+Graph Modification Summary (`export_rknn.py`):
+1. Pre-LN residual stream scaling (`LN(alpha * x) == LN(x)`): updated 100 existing
+   `Mul(1.0)` constants across `encoders0.0` + `encoders.0..48` to `alpha_1 = 1/256` and
+   40 existing `Mul(1.0)` constants across `tp_encoders.0..19` (plus one `tp_entry_scale`
+   node) to `alpha_2 = 1/64`, preventing layer-44 FP16 `Pow(2)` overflow (`1.58e9 -> 24,200`)
+   with zero extra per-block latency.
+2. Clamped LayerNorm epsilon constants (`< 1e-4` -> `1e-4`) for FP16 underflow safety.
+3. Froze static bucket lengths (`T_lfr = 83` for 5.0 s, `T_lfr = 166` for 10.0 s),
+   `language = 3` (auto LID), and `text_norm = 15` (with ITN), and fused tail `ArgMax`
+   (`17.1 MB` float32 logits -> `~700 B` token IDs).

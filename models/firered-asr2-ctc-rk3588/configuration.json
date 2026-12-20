@@ -1,0 +1,31 @@
+{
+  "framework": "other",
+  "task": "auto-speech-recognition",
+  "model": {
+    "type": "firered-asr2-ctc-rk3588",
+    "variant": "v3_allfuse",
+    "architecture": "Conformer-CTC",
+    "target_platform": "rk3588",
+    "rknn_toolkit2": "2.5.0",
+    "precision": "float16",
+    "sample_rate": 16000,
+    "vocab_file": "tokens.txt",
+    "cmvn_file": "cmvn.json",
+    "buckets": [
+      {
+        "frames": 500,
+        "duration_s": 5.0,
+        "file": "firered_v3_5s_allfuse.rknn",
+        "input_shape": [1, 500, 80],
+        "output_shape": [1, 125]
+      },
+      {
+        "frames": 1000,
+        "duration_s": 10.0,
+        "file": "firered_v3_10s_allfuse.rknn",
+        "input_shape": [1, 1000, 80],
+        "output_shape": [1, 250]
+      }
+    ]
+  }
+}

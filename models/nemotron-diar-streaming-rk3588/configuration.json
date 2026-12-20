@@ -1,0 +1,39 @@
+{
+  "framework": "other",
+  "task": "speaker-diarization",
+  "model": {
+    "type": "nemotron-diar-streaming-rk3588",
+    "upstream": "nvidia/Nemotron-3-Diarization",
+    "architecture": "Streaming-Sortformer-8spk",
+    "target_platform": "rk3588",
+    "rknn_toolkit2": "2.5.0",
+    "precision": "float16",
+    "sample_rate": 16000,
+    "num_speakers": 8,
+    "token_duration_s": 0.08,
+    "frame_duration_s": 0.01,
+    "frontend_file": "frontend.npz",
+    "buckets": [
+      {
+        "tokens": 264,
+        "duration_s": 21.12,
+        "file": "nemotron_diar_264_fp16.rknn",
+        "inputs": [
+          {"name": "x", "shape": [1, 264, 512]},
+          {"name": "valid_mask", "shape": [1, 264]}
+        ],
+        "output_shape": [1, 2112, 8]
+      },
+      {
+        "tokens": 792,
+        "duration_s": 63.36,
+        "file": "nemotron_diar_792_fp16.rknn",
+        "inputs": [
+          {"name": "x", "shape": [1, 792, 512]},
+          {"name": "valid_mask", "shape": [1, 792]}
+        ],
+        "output_shape": [1, 6336, 8]
+      }
+    ]
+  }
+}
