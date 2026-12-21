@@ -392,13 +392,13 @@ def upload_staged_model(staged_dir: Path, *, owner: str, slug: str, visibility: 
     from modelscope.hub.api import HubApi
 
     repo_id = f"{owner}/{slug}"
-    api = HubApi()
     token = os.environ.get("MODELSCOPE_API_TOKEN")
+    api = HubApi()
     if token:
         api.login(token)
     try:
-        api.create_model(model_id=repo_id, visibility=visibility)
-    except (OSError, RuntimeError, ValueError) as exc:
+        api.create_model(model_id=repo_id, visibility=visibility, exist_ok=True)
+    except Exception as exc:
         print(f"Note: create_model({repo_id}) returned {exc}; continuing with upload_folder.")
     api.upload_folder(
         repo_id=repo_id,

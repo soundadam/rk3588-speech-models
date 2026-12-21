@@ -14,6 +14,18 @@ ASR benchmarks are evaluated on 115 real far-field meeting utterances from AliMe
 | [`models/sensevoice-2024-rk3588`](./models/sensevoice-2024-rk3588) | Multilingual ASR + LID/SER/AED | `FunAudioLLM/SenseVoice-Small` | FP16-safe RKNN (`5 s` / `10 s` + ArgMax) | `119.7 ms` (`5 s`)<br>`239.6 ms` (`10 s`) | `0.037` | **21.74% CER** (`0 / 115` NaN empty vs `55 / 115` naive) | FunASR Model v1.1 (code: Apache-2.0) |
 | [`models/nemotron-diar-streaming-rk3588`](./models/nemotron-diar-streaming-rk3588) | Streaming 8-Spk Diarization | `nvidia/Nemotron-3-Diarization` | FP16 RKNN (`264` / `792` tok) + NumPy `frontend.npz` | `215 ms` (`21.1 s`)<br>`938 ms` (`63.4 s`) | `0.046` (45.3s meeting) | **99.970% 10 ms frame match** vs FP32 PyTorch | NVIDIA Open Model (zh weights: non-commercial) |
 
+## Pre-Compiled Weights on ModelScope
+
+Pre-compiled `.rknn` and `.rkllm` binaries (verified against the SHA-256 digests in each package's `README.md`) are hosted on ModelScope under [`soundadam`](https://modelscope.cn/profile/soundadam):
+
+| ModelScope Repository | Download Command |
+| :--- | :--- |
+| [`soundadam/firered-asr2-ctc-rk3588`](https://modelscope.cn/models/soundadam/firered-asr2-ctc-rk3588) | `modelscope download --model soundadam/firered-asr2-ctc-rk3588 --local_dir ./firered-asr2-ctc-rk3588` |
+| [`soundadam/qwen3-asr-1.7b-rk3588`](https://modelscope.cn/models/soundadam/qwen3-asr-1.7b-rk3588) | `modelscope download --model soundadam/qwen3-asr-1.7b-rk3588 --local_dir ./qwen3-asr-1.7b-rk3588` |
+| [`soundadam/eres2netv2-zh-rk3588`](https://modelscope.cn/models/soundadam/eres2netv2-zh-rk3588) | `modelscope download --model soundadam/eres2netv2-zh-rk3588 --local_dir ./eres2netv2-zh-rk3588` |
+| [`soundadam/sensevoice-2024-rk3588`](https://modelscope.cn/models/soundadam/sensevoice-2024-rk3588) | `modelscope download --model soundadam/sensevoice-2024-rk3588 --local_dir ./sensevoice-2024-rk3588` |
+| [`soundadam/nemotron-diar-streaming-rk3588`](https://modelscope.cn/models/soundadam/nemotron-diar-streaming-rk3588) | `modelscope download --model soundadam/nemotron-diar-streaming-rk3588 --local_dir ./nemotron-diar-streaming-rk3588` |
+
 ## Heterogeneous Multi-Core Pipeline Allocation on RK3588
 
 The RK3588 SoC exposes three independent 2-TOPS NPU cores (`NPU_CORE_0`, `NPU_CORE_1`, `NPU_CORE_2`), four Cortex-A76 performance cores, and four Cortex-A55 efficiency cores. Because every RKNN package above runs cleanly on a single NPU core with minimal host CPU overhead, a complete multi-talker meeting pipeline executes concurrently without core contention:
