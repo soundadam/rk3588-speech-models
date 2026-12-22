@@ -39,13 +39,13 @@
   "params": {
     "family": "nemotron_sortformer",
     "frontend": "frontend.npz",
-    "spkcache_len": 528,
+    "spkcache_len": 264,
     "chunk_len": 264,
     "fifo_len": 0,
     "num_spks": 8,
     "threshold": 0.5,
     "min_turn_ms": 250,
-    "source_sha256": "354a4a4f02d0929a6e989797d71f26293613e7d5aaec7de1e1b736791974f38f",
+    "source_sha256": "867c53f552998f772e5b5e5c082962ae85ee7ca5669c2bc17d7f615133d4e96d",
     "residual_alpha": 0.0625
   }
 }

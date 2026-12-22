@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 278" role="img" aria-label="Dyadic Pre-LN FP16 exponent scaling and 4D Conv 1x1 + ArgMax output DMA reduction">
+  <rect width="920" height="278" rx="8" fill="#faf9f6"/>
+
+  <!-- LEFT PANEL: Dyadic Pre-LN Scaling -->
+  <rect x="16" y="16" width="436" height="246" rx="8" fill="#f0eee8" stroke="#d6d4cc"/>
+  <text x="32" y="40" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#276e83">PRE-LN FP16 POW(2) OVERFLOW</text>
+  <text x="32" y="61" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1a1915">Dyadic Scaling: LN(2⁻ᵏ · x) = LN(x)</text>
+
+  <rect x="32" y="76" width="404" height="72" rx="6" fill="#fee4e2" stroke="#b42318" stroke-opacity="0.45"/>
+  <text x="44" y="96" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#b42318">UNSCALED FP16 · SenseVoice L44 / Nemotron L30</text>
+  <text x="44" y="116" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" fill="#1a1915">max|x| ≈ 40,000  →  (x − μ)² = 1.58×10⁹ &gt; 65,504</text>
+  <text x="44" y="135" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="10.5" fill="#b42318">FP16 Inf / NaN · 55 / 115 empty clips</text>
+
+  <rect x="32" y="158" width="404" height="90" rx="6" fill="#ffffff" stroke="#2a788e" stroke-width="1.4"/>
+  <text x="44" y="178" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#276e83">IN-PLACE Mul(1.0) · α₁ = 2⁻⁸ · eps = 1e-4</text>
+  <text x="44" y="198" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" fill="#1a1915">max|x| ≈ 156     →  (x − μ)² = 24,200 &lt; 65,504</text>
+  <text x="44" y="217" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="10.5" fill="#46443e">Exponent shift only · zero mantissa rounding · pad_edge</text>
+  <text x="44" y="235" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#13743a">0 added ops · 0 / 115 empty · Nemotron 99.970%</text>
+
+  <!-- RIGHT PANEL: 4D Conv 1x1 + Fused ArgMax -->
+  <rect x="468" y="16" width="436" height="246" rx="8" fill="#f0eee8" stroke="#d6d4cc"/>
+  <text x="484" y="40" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#276e83">LAYOUT &amp; OUTPUT DMA</text>
+  <text x="484" y="61" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1a1915">4D NCHW Conv 1×1 + In-Graph Tail ArgMax</text>
+
+  <rect x="484" y="76" width="404" height="72" rx="6" fill="#ffffff" stroke="#d6d4cc"/>
+  <text x="496" y="96" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#66645d">STOCK 3D MATMUL + FULL FP32 LOGITS DMA</text>
+  <text x="496" y="116" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" fill="#1a1915">[1, 170, 512] @ [512, 25055] → 17.1 MB DMA</text>
+  <text x="496" y="135" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="10.5" fill="#66645d">Implicit NC1HWC2 transpose · SenseVoice 10 s: 493.1 ms</text>
+
+  <rect x="484" y="158" width="404" height="90" rx="6" fill="#e2eef0" stroke="#2a788e" stroke-width="1.4"/>
+  <text x="496" y="178" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#276e83">NATIVE 4D CONV 1×1 + IN-GRAPH ARGMAX</text>
+  <text x="496" y="198" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" fill="#1a1915">[1, 512, 1, 170] Conv 1×1 → ArgMax → 680 B IDs</text>
+  <text x="496" y="217" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="10.5" fill="#1a1915">Zero 3D/4D shuffles · &gt;25,000× smaller output DMA</text>
+  <text x="496" y="235" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#276e83">SenseVoice 10 s: 493.1 ms → 239.6 ms (-51.4%)</text>
+</svg>

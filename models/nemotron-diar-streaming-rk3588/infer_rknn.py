@@ -33,7 +33,7 @@ FRAME_S = 0.01
 # AOSC speaker cache compression constants matching NeMo SortformerModules
 PRED_THR = 0.25
 BOOST_LATEST = 0.05
-STRONG = 0.5
+STRONG = 0.75
 WEAK = 1.5
 MIN_POS = 0.5
 MAX_INDEX = 99999
@@ -41,7 +41,7 @@ MAX_INDEX = 99999
 STREAM_GEOMETRY = {"chunk_len": 20, "rc_len": 30, "fifo_len": 100, "update_period": 100}
 DEFAULT_BUCKETS = (
     (264, "nemotron_diar_264_fp16.rknn"),
-    (792, "nemotron_diar_792_fp16.rknn"),
+    (528, "nemotron_diar_528_fp16.rknn"),
 )
 
 StepRun = Callable[[np.ndarray, np.ndarray], np.ndarray]
@@ -72,7 +72,7 @@ class NemotronFrontend:
     fb: np.ndarray  # (128, 257) float32
     pre_encode_w: np.ndarray  # (512, 1024) float32
     sil_emb: np.ndarray  # (512,) float32
-    spkcache_len: int = 528
+    spkcache_len: int = 264
     chunk_len: int = 264
     num_spks: int = NSPK
 
@@ -84,7 +84,7 @@ class NemotronFrontend:
             fb=np.asarray(z["fb"], dtype=np.float32).reshape(NMEL, NFFT // 2 + 1),
             pre_encode_w=np.asarray(z["pre_encode_w"], dtype=np.float32).reshape(D, NMEL * SUB),
             sil_emb=np.asarray(z["sil_emb"], dtype=np.float32).reshape(D),
-            spkcache_len=int(z["spkcache_len"]) if "spkcache_len" in z else 528,
+            spkcache_len=int(z["spkcache_len"]) if "spkcache_len" in z else 264,
             chunk_len=int(z["chunk_len"]) if "chunk_len" in z else 264,
             num_spks=int(z["num_spks"]) if "num_spks" in z else NSPK,
         )

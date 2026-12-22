@@ -6,7 +6,7 @@ Runs on an x86-64 Linux host with `torch`, `onnx`, `onnxruntime`, `numpy`, and `
 Key transformations:
 1. Decouples STFT Mel filterbank, `8x` frame-stacking `pre_encode` (`1024 -> 512`), and AOSC
    `learnable_sil_emb` into `frontend.npz` for pure-NumPy execution on the board (`< 2 ms`).
-2. Compiles static `[1, L, 512]` + `valid_mask [1, L]` buckets (`L=264` and `L=792`) with
+2. Compiles static `[1, L, 512]` + `valid_mask [1, L]` buckets (`L=264` and `L=528`) with
    `-10000.0` key-padding bias and pre-`subpixel_upsample` zero masking so padded valid frames
    match dynamic-length forward passes.
 3. Applies exact Pre-LN residual stream scaling (`alpha = 1/16`, LayerNorm `eps = 1e-4`),
@@ -70,7 +70,7 @@ def load_nemo_archive(nemo_path: Path) -> tuple[dict[str, torch.Tensor], dict[st
     sd = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
     meta = {
         "num_spks": _parse_cfg_scalar(cfg_text, "max_num_of_spks", NSPK),
-        "spkcache_len": _parse_cfg_scalar(cfg_text, "spkcache_len", 528),
+        "spkcache_len": _parse_cfg_scalar(cfg_text, "spkcache_len", 264),
         "fifo_len": _parse_cfg_scalar(cfg_text, "fifo_len", 0),
         "chunk_len": _parse_cfg_scalar(cfg_text, "chunk_len", 264),
         "spkcache_update_period": _parse_cfg_scalar(cfg_text, "spkcache_update_period", 264),
@@ -327,8 +327,8 @@ def main() -> None:
         "--buckets",
         type=int,
         nargs="+",
-        default=[264, 792],
-        help="Static 80 ms token bucket sizes (default: 264 = 21.12s, 792 = 528 cache + 264 chunk).",
+        default=[264, 528],
+        help="Static 80 ms token bucket sizes (default: 264 = 21.12s, 528 = 264 cache + 264 chunk).",
     )
     ap.add_argument("--stem", default="nemotron_diar", help="Output .rknn filename stem.")
     ap.add_argument("--model-id", default="nemotron-diar", help="Primary sidecar model_id.")

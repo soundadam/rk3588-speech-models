@@ -1,5 +1,7 @@
 # RK3588 Speech Models (`RKNN` & `RKLLM`)
 
+English | [简体中文](README.zh-CN.md) · [NPU Graph Rewrites](docs/npu-graph-rewrites.md) · [Architecture Blog Post](https://soundadam.com/blog/rk3588-speech-pipeline/) · [ModelScope](https://modelscope.cn/profile/soundadam)
+
 Production-verified speech processing models compiled for the **Rockchip RK3588 NPU** (6 TOPS total across 3 heterogeneous NPU cores), complete with reproducible graph-rewrite exporters, standalone zero-framework Python runtimes, and silicon benchmarks measured on an **Orange Pi 5 Plus (RK3588, 16 GB LPDDR4x)**.
 
 ## Model Matrix & Real-Silicon Benchmarks
@@ -12,7 +14,7 @@ ASR benchmarks are evaluated on 115 real far-field meeting utterances from AliMe
 | [`models/qwen3-asr-1.7b-rk3588`](./models/qwen3-asr-1.7b-rk3588) | Multimodal LLM ASR | `Qwen/Qwen3-ASR-1.7B` (~2.0B) | `8 s` FP16 RKNN enc + `W8A8_G128` `RKLLM 1.3.1` | `182.7 ms` / 8s enc + `15.79 tok/s` LLM | `0.814` (`0.655` `>=4s`) | **17.83% CER** (`-0.60%` vs 1s-chunk FP16, `-1.58 GB` RSS) | Apache-2.0 |
 | [`models/eres2netv2-zh-rk3588`](./models/eres2netv2-zh-rk3588) | Speaker Verification (`192-d`) | `3D-Speaker ERes2NetV2` | FP16 RKNN (`3 s` / `5 s`) | `79.7 ms` (`3 s`)<br>`131.0 ms` (`5 s`) | `0.027`<br>`0.026` | **`cos = 1.00000`** vs FP32 ONNX (`max_diff < 8e-4`) | Apache-2.0 |
 | [`models/sensevoice-2024-rk3588`](./models/sensevoice-2024-rk3588) | Multilingual ASR + LID/SER/AED | `FunAudioLLM/SenseVoice-Small` | FP16-safe RKNN (`5 s` / `10 s` + ArgMax) | `119.7 ms` (`5 s`)<br>`239.6 ms` (`10 s`) | `0.037` | **21.74% CER** (`0 / 115` NaN empty vs `55 / 115` naive) | FunASR Model v1.1 (code: Apache-2.0) |
-| [`models/nemotron-diar-streaming-rk3588`](./models/nemotron-diar-streaming-rk3588) | Streaming 8-Spk Diarization | `nvidia/Nemotron-3-Diarization` | FP16 RKNN (`264` / `792` tok) + NumPy `frontend.npz` | `215 ms` (`21.1 s`)<br>`938 ms` (`63.4 s`) | `0.046` (45.3s meeting) | **99.970% 10 ms frame match** vs FP32 PyTorch | NVIDIA Open Model (zh weights: non-commercial) |
+| [`models/nemotron-diar-streaming-rk3588`](./models/nemotron-diar-streaming-rk3588) | Streaming 8-Spk Diarization | `nvidia/Nemotron-3-Diarization` (official) | FP16 RKNN (`264` / `528` tok) + NumPy `frontend.npz` | `215 ms` (`21.1 s`) | `<= 0.046` | **99.970% 10 ms frame match** vs FP32 PyTorch | NVIDIA Open Model License |
 
 ## Pre-Compiled Weights on ModelScope
 
@@ -41,6 +43,8 @@ In concurrent 3-core stress testing on an Orange Pi 5 Plus (simultaneous diariza
 
 ## Four RK3588 Speech NPU Engineering Findings
 
+Full operator diagnostics, ONNX/RKLLM graph-rewrite parameters, and silicon activation curves are documented in **[`docs/npu-graph-rewrites.md`](docs/npu-graph-rewrites.md)** ([中文版](docs/npu-graph-rewrites.zh-CN.md)).
+
 1. **`w8a16` is unavailable on RK3588, and `w8a8` collapses non-autoregressive speech encoders**:
    `rknn-toolkit2` weight-only `w8a16` targets RK3576/RV1126B hardware only. On RK3588, calibrated `w8a8` INT8 quantization destroys dynamic range across Conformer-CTC (`FireRedASR2-CTC` -> `~100%` CER) and SAN-M (`SenseVoice-Small` -> `> 96%` CER). By contrast, `RKLLM 1.3.1` group-128 quantization (`W8A8_G128`) preserves autoregressive LLM decoder accuracy (`Qwen3-ASR-1.7B` -> `17.83%` CER vs `17.30%` BF16).
 2. **Dyadic Pre-LN residual rescaling (`LN(2^-k * x) == LN(x)`) cures FP16 `Pow(2)` overflow at zero latency cost**:
@@ -56,12 +60,16 @@ In concurrent 3-core stress testing on an Orange Pi 5 Plus (simultaneous diariza
 rk3588-speech-models/
 ├── LICENSE                                      # Default repository code license (Apache-2.0)
 ├── pyproject.toml                               # Dev/test configuration (pytest, ruff, numpy)
+├── docs/
+│   ├── npu-graph-rewrites.md                    # Operator diagnostics & graph-rewrite guide (EN)
+│   ├── npu-graph-rewrites.zh-CN.md              # Operator diagnostics & graph-rewrite guide (ZH)
+│   └── assets/                                  # Pre-LN / DMA & exSwish LUT silicon charts
 ├── models/
 │   ├── firered-asr2-ctc-rk3588/                 # FireRedASR2-CTC v3_allfuse (5s / 10s RKNN)
 │   ├── qwen3-asr-1.7b-rk3588/                   # Qwen3-ASR-1.7B (8s FP16 RKNN + W8A8_G128 RKLLM 1.3.1)
 │   ├── eres2netv2-zh-rk3588/                    # 3D-Speaker ERes2NetV2 (3s / 5s FP16 RKNN)
 │   ├── sensevoice-2024-rk3588/                  # SenseVoice-2024 (5s / 10s FP16-safe + ArgMax RKNN)
-│   └── nemotron-diar-streaming-rk3588/          # Nemotron-3-Diarization (264 / 792 RKNN + frontend.npz)
+│   └── nemotron-diar-streaming-rk3588/          # Official Nemotron-3-Diarization (264 / 528 RKNN + frontend.npz)
 ├── scripts/
 │   └── stage_modelscope.py                      # Local ModelScope folder stager & SHA-256 verifier
 └── tests/
@@ -102,4 +110,4 @@ ruff check .
 - Each model package carries its verbatim upstream license and `NOTICE` file inside `models/<slug>/`:
   - `firered-asr2-ctc-rk3588`, `qwen3-asr-1.7b-rk3588`, `eres2netv2-zh-rk3588`: **Apache License 2.0**.
   - `sensevoice-2024-rk3588`: Weights under **FunASR Model Open Source License Agreement v1.1** (`MODEL_LICENSE`); scripts under Apache-2.0 (`LICENSE-CODE`).
-  - `nemotron-diar-streaming-rk3588`: Base model under **NVIDIA Open Model License** (`NVIDIA-OPEN-MODEL-LICENSE.txt`); pre-compiled Mandarin meeting fine-tuned weights restricted to **non-commercial research** due to upstream academic training corpora (commercial users can convert stock `nvidia/Nemotron-3-Diarization.nemo` in one command via `export_rknn.py`); scripts under Apache-2.0 (`LICENSE-CODE`).
+  - `nemotron-diar-streaming-rk3588`: Direct FP16 RKNN export of official `nvidia/Nemotron-3-Diarization` under **NVIDIA Open Model License** (`NVIDIA-OPEN-MODEL-LICENSE.txt`); scripts under Apache-2.0 (`LICENSE-CODE`).

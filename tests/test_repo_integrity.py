@@ -36,11 +36,11 @@ EXPECTED_SIDECAR_SHA256 = {
     ),
     "models/nemotron-diar-streaming-rk3588/sidecars/nemotron-diar.model.json": (
         911,
-        "d131fb661ea0f8ca7fed39213ba12483a73c671afd38893d76b450edfb118637",
+        "bb40b24ce33b1e7ac6ef75a6e6fd7ca3fec0d5b1dbddb9d87b0d07887f29cabe",
     ),
-    "models/nemotron-diar-streaming-rk3588/sidecars/nemotron-diar-792.model.json": (
+    "models/nemotron-diar-streaming-rk3588/sidecars/nemotron-diar-528.model.json": (
         911,
-        "9e9aeaf50f0700dff4c23c5384cd3b8c3336044ba2acbaccde957ba07e75fffb",
+        "f846b0f6a2cd8bf5c8bdcced31e0ce2675bb6377f5832add8650b86bb79cd54e",
     ),
 }
 

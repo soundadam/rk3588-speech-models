@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 278" role="img" aria-label="Pre-LN 二幂次指数平移与 4D Conv 1x1 + ArgMax 输出 DMA 缩减对照">
+  <rect width="920" height="278" rx="8" fill="#faf9f6"/>
+
+  <!-- LEFT PANEL: Dyadic Pre-LN Scaling -->
+  <rect x="16" y="16" width="436" height="246" rx="8" fill="#f0eee8" stroke="#d6d4cc"/>
+  <text x="32" y="40" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#276e83">PRE-LN FP16 POW(2) OVERFLOW</text>
+  <text x="32" y="61" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1a1915">二幂次缩放：LN(2⁻ᵏ · x) = LN(x)</text>
+
+  <rect x="32" y="76" width="404" height="72" rx="6" fill="#fee4e2" stroke="#b42318" stroke-opacity="0.45"/>
+  <text x="44" y="96" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#b42318">原图 FP16 · SenseVoice L44 / Nemotron L30</text>
+  <text x="44" y="116" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" fill="#1a1915">max|x| ≈ 40,000  →  (x − μ)² = 1.58×10⁹ &gt; 65,504</text>
+  <text x="44" y="135" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="10.5" fill="#b42318">溢出成 Inf / NaN · 空串 55 / 115</text>
+
+  <rect x="32" y="158" width="404" height="90" rx="6" fill="#ffffff" stroke="#2a788e" stroke-width="1.4"/>
+  <text x="44" y="178" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#276e83">原地改写 Mul(1.0) · α₁ = 2⁻⁸ · eps = 1e-4</text>
+  <text x="44" y="198" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" fill="#1a1915">max|x| ≈ 156     →  (x − μ)² = 24,200 &lt; 65,504</text>
+  <text x="44" y="217" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="10.5" fill="#46443e">仅平移 FP16 指数位，尾数零舍入误差，配 pad_edge</text>
+  <text x="44" y="235" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#13743a">新增算子 0 · 空串 0 / 115 · Nemotron 99.970%</text>
+
+  <!-- RIGHT PANEL: 4D Conv 1x1 + Fused ArgMax -->
+  <rect x="468" y="16" width="436" height="246" rx="8" fill="#f0eee8" stroke="#d6d4cc"/>
+  <text x="484" y="40" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#276e83">LAYOUT &amp; OUTPUT DMA</text>
+  <text x="484" y="61" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1a1915">4D NCHW Conv 1×1 + 图内尾部 ArgMax</text>
+
+  <rect x="484" y="76" width="404" height="72" rx="6" fill="#ffffff" stroke="#d6d4cc"/>
+  <text x="496" y="96" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#66645d">原图 3D MatMul + 全量 FP32 Logits DMA</text>
+  <text x="496" y="116" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" fill="#1a1915">[1, 170, 512] @ [512, 25055] → 17.1 MB DMA</text>
+  <text x="496" y="135" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="10.5" fill="#66645d">隐式 NC1HWC2 重排 · SenseVoice 10 s：493.1 ms</text>
+
+  <rect x="484" y="158" width="404" height="90" rx="6" fill="#e2eef0" stroke="#2a788e" stroke-width="1.4"/>
+  <text x="496" y="178" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#276e83">原生 4D Conv 1×1 + 图内 ArgMax</text>
+  <text x="496" y="198" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" fill="#1a1915">[1, 512, 1, 170] Conv 1×1 → ArgMax → 680 B IDs</text>
+  <text x="496" y="217" font-family="Inter, Noto Sans SC, PingFang SC, system-ui, sans-serif" font-size="10.5" fill="#1a1915">零 3D/4D 维度重排 · 输出 DMA 缩小逾 25,000×</text>
+  <text x="496" y="235" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#276e83">SenseVoice 10 s：493.1 ms → 239.6 ms (-51.4%)</text>
+</svg>
